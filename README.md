@@ -97,7 +97,8 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 | `⌘W` | Close the focused pane, or the whole tab when it is the last pane. |
 | `⌘⌥C` | Copy the output of the last command to the clipboard. |
 | `⌘⌥⇧C` | Copy the last command together with its output. |
-| `⌘P` | Pick a project and switch to its session, creating the session when the project has none. |
+| `⌘P` | Pick a project and switch to its session, creating the session when the project has none. A name that matches no project starts a new one. |
+| `⌘⌥P` | Create a project with a git repository, optionally create its origin on GitHub or GitLab, and open it in a new session. |
 | `⌘⇧G` | Open lazygit for the focused pane's repository in a floating pane. |
 | `⌘⇧K` | Start Claude Code on the left of the focused pane in the same directory. |
 | `⌘⇧O` | Open the origin remote of the focused pane's repository in the browser. |

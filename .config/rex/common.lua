@@ -37,4 +37,17 @@ function M.write_json(path, data)
   os.rename(tmp, path)
 end
 
+local shell_env
+
+function M.shell_env()
+  if shell_env ~= nil then return shell_env end
+  local r = rex.exec({ os.getenv("SHELL") or "/bin/zsh", "-l", "-c", "env" }, { timeout = 10 })
+  if r == nil or not r.ok then return {} end
+  shell_env = {}
+  for _, key in ipairs({ "PATH", "SSH_AUTH_SOCK" }) do
+    shell_env[key] = ("\n" .. r.stdout):match("\n" .. key .. "=([^\n]*)")
+  end
+  return shell_env
+end
+
 return M
