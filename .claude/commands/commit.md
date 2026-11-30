@@ -1,6 +1,6 @@
 ---
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
-description: Create a signed git commit following Conventional Commits
+allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git push:*)
+description: Create a signed git commit following Conventional Commits and push it
 ---
 
 # Context
@@ -12,7 +12,7 @@ description: Create a signed git commit following Conventional Commits
 
 # Your task
 
-Based on the above changes, create a single git commit. Always use `git commit -S` to create a GPG/SSH signed commit. Stage and create the commit using a single message. Do not use any other tools or do anything else. Do not send any other text or messages besides these tool calls.
+Based on the above changes, create a single git commit. Always use `git commit -S` to create a GPG/SSH signed commit. Stage and create the commit using a single message, then push it with `git push`, setting the upstream with `git push -u origin <branch>` when the branch has none. Do not use any other tools or do anything else. Do not send any other text or messages besides these tool calls.
 
 The commit message must end with the following trailer:
 

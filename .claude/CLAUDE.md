@@ -16,6 +16,8 @@
 - **ALWAYS write commit messages in English** - never in German
 - **ALWAYS write pull request titles and descriptions in English** - never in German
 - Follow conventional commit format when applicable
+- **ALWAYS push right after every commit** - run `git push` without asking, and set the upstream with `git push -u origin <branch>` when the branch has none
+- Never force push unless explicitly instructed
 
 ## Customer Communication
 
