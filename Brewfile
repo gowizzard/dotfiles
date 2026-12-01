@@ -45,6 +45,7 @@ brew "starship"
 brew "stow"
 brew "tree"
 brew "tree-sitter-cli"
+brew "xh"
 brew "zig"
 brew "zoxide"
 brew "hashicorp/tap/packer", trusted: true
