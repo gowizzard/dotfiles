@@ -3,6 +3,5 @@
 .config/fish/completions/docker.fish
 .config/fish/fish_variables
 .claude/skills/synced/
-.config/rex/local.lua
 .claude/skills/.trash/
 .config/openlogi/config.toml.lock

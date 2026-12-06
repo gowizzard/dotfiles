@@ -1,6 +1,8 @@
 require("actions")
+require("passwords")
 require("projects")
 require("git")
 require("updates")
+require("resume")
 require("autostart")
 require("keys")

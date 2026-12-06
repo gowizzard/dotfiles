@@ -90,11 +90,10 @@ fish_update_completions
 
 Rex runs on libghostty and has replaced Ghostty as my terminal. Ghostty stays in my heart, though. 👻
 
-The Rex configuration lives in `.config/rex`. `init.lua` loads the custom actions from `actions.lua`, `projects.lua`, `git.lua`, `updates.lua` and `autostart.lua` and binds them in `keys.lua`. All actions also appear in the command palette.
+The Rex configuration lives in `.config/rex`. `init.lua` loads the custom actions from `actions.lua`, `passwords.lua`, `projects.lua`, `git.lua`, `updates.lua` and `autostart.lua` and binds them in `keys.lua`. All actions also appear in the command palette.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘W` | Close the focused pane, or the whole tab when it is the last pane. |
 | `⌘⌥C` | Copy the output of the last command to the clipboard. |
 | `⌘⌥⇧C` | Copy the last command together with its output. |
 | `⌘P` | Pick a project and switch to its session, creating the session when the project has none. A name that matches no project starts a new one. |
@@ -103,17 +102,12 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 | `⌘⇧K` | Start Claude Code on the left of the focused pane in the same directory. |
 | `⌘⇧O` | Open the origin remote of the focused pane's repository in the browser. |
 | `⌘⇧U` | Run `update_all` in a background tab named `updates`, or focus that tab when it is already open. |
-| `⌘⇧T` | Open the YouTrack ticket named in the current git branch, such as `feature/daily-627-…`. |
 
 Tabs are also named automatically. `autostart.lua` starts `auto-label.lua` in the background once per login. Whenever the focused shell changes its directory, the script names the tab after the repository or directory. While `ssh` runs in the foreground, the tab is named after the user and host instead, such as `root@droneparts`. The user comes from `ssh -G`, so it respects `~/.ssh/config`. If the server sets a terminal title that starts with `user@host`, that title wins. The tab gets its project name back once the connection ends. Tabs you rename yourself keep their name. After editing the script, run Restart Automatic Tab Names from the command palette. Its log is in `~/Library/Logs/rex-auto-label.log`.
 
-The YouTrack address is internal, so it lives in `.config/rex/local.lua`, which git ignores. Create it on a new machine with the following content.
+Generate Password and Hash Password have no shortcut and run from the command palette. The first copies a random password to the clipboard, the second copies the bcrypt hash of a password, or of the clipboard when the field is left empty.
 
-```lua
-return {
-  youtrack_url = "https://youtrack.example.com",
-}
-```
+`resume.lua` adds a resume rule for `ssh`, so a terminal that ran `ssh host` connects again after a Rex restart. Only plain connections with the flags listed in the rule come back, not `ssh host command`.
 
 Rex does not watch the configuration file, so reload it after every change.
 

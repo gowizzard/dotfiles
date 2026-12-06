@@ -8,41 +8,6 @@ local function git(dir, ...)
   return (r.stdout:gsub("%s+$", ""))
 end
 
-local ok, settings = pcall(require, "local")
-if not ok then settings = {} end
-
-local function ticket_id(branch)
-  local name = branch:match("([^/]+)$") or branch
-  local project, number, rest = name:match("^(%a%w*)%-(%d+)(.*)$")
-  if project == nil or rest:match("^%w") then return nil end
-  return project:upper() .. "-" .. number
-end
-
-local function ticket(ctx)
-  local dir = cwd(ctx)
-  if dir == nil then error("the pane has not reported its directory", 0) end
-  local branch = git(dir, "branch", "--show-current")
-  if branch == nil or branch == "" then error("not on a git branch", 0) end
-  local id = ticket_id(branch)
-  if id == nil then error("no ticket ID in branch " .. branch, 0) end
-  return id
-end
-
-rex.action{
-  name = "youtrack_open",
-  title = "Open YouTrack Ticket of Branch",
-  description = "Open the YouTrack ticket named in the current git branch in the browser.",
-  category = "Tickets",
-  keywords = "youtrack issue ticket branch browser",
-  run = function(ctx, args)
-    if settings.youtrack_url == nil then error("youtrack_url is not set in .config/rex/local.lua", 0) end
-    local id = ticket(ctx)
-    local url = settings.youtrack_url:gsub("/+$", "") .. "/issue/" .. id
-    check(rex.exec({ "open", url }))
-    return { ticket = id, url = url }
-  end,
-}
-
 rex.action{
   name = "lazygit_float",
   title = "Open lazygit in a Floating Pane",
