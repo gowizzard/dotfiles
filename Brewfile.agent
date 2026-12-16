@@ -54,6 +54,7 @@ brew "oven-sh/bun/bun", trusted: true
 brew "shopify/shopify/shopify-cli", trusted: true
 cask "1password"
 cask "1password-cli"
+cask "chatgpt"
 cask "claude"
 cask "claude-code@latest"
 cask "cloudflare-warp"

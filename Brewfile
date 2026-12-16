@@ -61,6 +61,7 @@ cask "airbuddy"
 cask "alfred"
 cask "ardia-browser/tap/ardia", trusted: true
 cask "bartender"
+cask "chatgpt"
 cask "claude"
 cask "claude-code@latest"
 cask "cleanmymac"
