@@ -252,7 +252,7 @@ local function create_project(name)
 
   local open, by_label = open_project_sessions()
   local session_id = open_project(dir, open, by_label)
-  if problem ~= nil then error("created " .. dir .. ", but " .. problem, 0) end
+  if problem ~= nil then error(problem .. " (project created at " .. dir .. ")", 0) end
   return { project = dir, session_id = session_id, remote = target and (target.host or "github.com") .. "/" .. target.path .. "/" .. name or nil }
 end
 
