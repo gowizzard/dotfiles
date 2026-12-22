@@ -143,7 +143,7 @@ local function create_remote(dir, name, target, visibility, push)
   end
   local created, err = try(argv, { timeout = 60 })
   if created == nil then return nil, err end
-  local url = (rex.json.decode(created) or {}).ssh_url_to_repo
+  local url = (rex.json.decode(created) or {}).http_url_to_repo
   if url == nil then return nil, "GitLab returned no repository URL" end
   local added, add_err = try({ "git", "remote", "add", "origin", url }, { cwd = dir })
   if added == nil then return nil, add_err end
