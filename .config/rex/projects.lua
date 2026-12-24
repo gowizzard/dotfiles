@@ -21,10 +21,10 @@ local function open_project_sessions()
   for dir, session_id in pairs(common.read_json(project_sessions_store)) do
     if live[session_id] then open[dir] = session_id end
   end
-  return open, by_label
+  return open, by_label, common.project_tabs()
 end
 
-local function project_items(root, open, by_label)
+local function project_items(root, open, by_label, tabs)
   local r = check(rex.exec({
     "find", root, "-mindepth", "1", "-maxdepth", "1", "-type", "d", "-not", "-name", ".*", "-print0",
   }))
@@ -36,7 +36,7 @@ local function project_items(root, open, by_label)
       id = path,
       title = name,
       icon = "folder",
-      detail = (open[path] or by_label[name]) and "open" or nil,
+      detail = (tabs[name] or open[path] or by_label[name]) and "open" or nil,
     }
   end
   table.sort(items, function(a, b)
@@ -74,9 +74,13 @@ local function answered(value, why, detail)
   error("no answer: " .. tostring(why) .. (detail and (" " .. detail) or ""), 0)
 end
 
-local function open_project(dir, open, by_label)
+local function open_project(dir, open, by_label, tabs)
   local name = dir:match("([^/]+)$")
   local session_id = open[dir] or by_label[name]
+  if tabs[name] ~= nil then
+    common.activate_tab(tabs[name])
+    session_id = tabs[name].view.session_id
+  end
   if session_id == nil then
     local session = check(rex.call("session.create", {
       label = name,
@@ -250,8 +254,8 @@ local function create_project(name)
     problem = err
   end
 
-  local open, by_label = open_project_sessions()
-  local session_id = open_project(dir, open, by_label)
+  local open, by_label, tabs = open_project_sessions()
+  local session_id = open_project(dir, open, by_label, tabs)
   if problem ~= nil then error(problem .. " (project created at " .. dir .. ")", 0) end
   return { project = dir, session_id = session_id, remote = target and (target.host or "github.com") .. "/" .. target.path .. "/" .. name or nil }
 end
@@ -259,23 +263,23 @@ end
 rex.action{
   name = "go_to_project",
   title = "Go to Project…",
-  description = "Pick a project and switch to its session, creating the session when the project has none. A name that matches no project starts a new one.",
+  description = "Pick a project and switch to the session that has a tab for it, creating the session when the project has none. A name that matches no project starts a new one.",
   category = "Projects",
   keywords = "projects directory folder session",
   run = function(ctx, args)
     if ctx.server ~= nil then error("the session is on " .. ctx.server .. ", and the projects are here", 0) end
     local root = projects_root()
-    local open, by_label = open_project_sessions()
+    local open, by_label, tabs = open_project_sessions()
     local dir = answered(rex.ui.pick{
       title = "Go to project",
       placeholder = "Filter projects, or type a new name",
-      items = project_items(root, open, by_label),
+      items = project_items(root, open, by_label, tabs),
       allow_other = true,
     })
     if dir == nil then return end
     if type(dir) == "table" then return create_project(dir.text) end
 
-    return { project = dir, session_id = open_project(dir, open, by_label) }
+    return { project = dir, session_id = open_project(dir, open, by_label, tabs) }
   end,
 }
 

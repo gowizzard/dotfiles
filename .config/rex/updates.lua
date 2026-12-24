@@ -1,4 +1,5 @@
 local common = require("common")
+local dotfiles = require("dotfiles")
 local terminal = common.terminal
 local shell = common.shell
 local check = common.check
@@ -6,7 +7,6 @@ local check = common.check
 local label = "updates"
 local command = { "fish", "-c", "update_all" }
 local bounds = { 0.1, 0.1, 0.8, 0.8 }
-local store = os.getenv("HOME") .. "/Library/Caches/rex-update-session.json"
 
 local function find_layer(view)
   for _, window in ipairs(view.windows or {}) do
@@ -21,64 +21,58 @@ local function find_layer(view)
   return nil
 end
 
-local function is_live(session_id)
-  for _, session in ipairs(check(rex.call("session.list", {})).sessions or {}) do
-    if session.session_id == session_id then return true end
-  end
-  return false
-end
-
-local function has_exited(block_id)
-  local process = rex.block.call(terminal, "process", { block_id = block_id })
+local function has_exited(session_id, block_id)
+  local process = rex.block.call(terminal, "process", { session_id = session_id, block_id = block_id })
   return process ~= nil and process.child == nil and process.last_exit ~= nil
-end
-
-local function is_running()
-  local r = rex.exec({ "pgrep", "-f", table.concat(command, " ") })
-  return r ~= nil and r.ok
 end
 
 rex.action{
   name = "update_all",
   title = "Update Everything",
-  description = "Run the update_all fish function in a floating pane, show and hide that pane while it runs, and start over once it has finished.",
+  description = "Switch to the dotfiles session and run the update_all fish function there in a floating pane. From the dotfiles session, show and hide that pane while it runs, and start over once it has finished.",
   category = "System",
   keywords = "brew homebrew dotfiles pipx upgrade update",
   run = function(ctx, args)
-    local view = check(rex.session.view{})
-    local layer, block, window = find_layer(view)
-    if layer ~= nil and has_exited(block.block_id) then
-      check(rex.session.close_layer{ layer_id = layer.layer_id })
-      layer = nil
-    end
-    if layer ~= nil then
-      local shown = layer.state ~= "minimized"
-        and window.window_id == view.active_window_id
-        and window.focused_block_id == block.block_id
-      check(rex.session.set_layer_state{
-        layer_id = layer.layer_id,
-        state = shown and "minimized" or "normal",
-        focus = not shown,
-      })
-      return { layer_id = layer.layer_id, shown = not shown }
-    end
+    if ctx.server ~= nil then error("the session is on " .. ctx.server .. ", and the dotfiles are here", 0) end
+    local target = dotfiles.open()
+    local session_id = target.session_id
+    local here = ctx.session_id == session_id
 
-    local other = common.read_json(store).session_id
-    if other ~= nil and other ~= view.session_id and is_running() and is_live(other) then
-      rex.client.queue("session.select", { session_id = other })
-      return { session_id = other, running = true }
-    end
+    local result = common.with_session(session_id, function(view)
+      local layer, block, window = find_layer(view)
+      if layer ~= nil and has_exited(session_id, block.block_id) then
+        check(rex.call("session.close_layer", { session_id = session_id, layer_id = layer.layer_id }))
+        layer = nil
+      end
+      if layer ~= nil then
+        local shown = here
+          and layer.state ~= "minimized"
+          and window.window_id == view.active_window_id
+          and window.focused_block_id == block.block_id
+        check(rex.call("session.set_layer_state", {
+          session_id = session_id,
+          layer_id = layer.layer_id,
+          state = shown and "minimized" or "normal",
+          focus = not shown,
+        }))
+        return { layer_id = layer.layer_id, shown = not shown }
+      end
 
-    local created = check(rex.session.new_layer{
-      bounds = bounds,
-      focus = true,
-      layout = rex.layout.block{
-        flavor = shell,
-        label = label,
-        options = { command = command, exit = { on_completion = false } },
-      },
-    })
-    common.write_json(store, { session_id = view.session_id })
-    return { layer_id = created.layer_id, running = true }
+      local created = check(rex.call("session.new_layer", {
+        session_id = session_id,
+        window_id = target.window_id,
+        bounds = bounds,
+        focus = true,
+        layout = rex.layout.block{
+          flavor = shell,
+          label = label,
+          options = { command = command, exit = { on_completion = false } },
+        },
+      }))
+      return { layer_id = created.layer_id, running = true }
+    end)
+
+    if not here then rex.client.queue("session.select", { session_id = session_id }) end
+    return result
   end,
 }

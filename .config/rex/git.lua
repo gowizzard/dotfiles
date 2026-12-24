@@ -10,24 +10,19 @@ end
 
 rex.action{
   name = "lazygit_float",
-  title = "Open lazygit in a Floating Pane",
-  description = "Open lazygit for the focused pane's repository in a floating pane.",
+  title = "Toggle lazygit",
+  description = "Show lazygit for the focused pane's repository in a floating pane on the current tab, or minimize it when it has focus.",
   category = "Projects",
-  keywords = "git lazygit float floating popup",
+  keywords = "git lazygit float floating popup toggle minimize",
   run = function(ctx, args)
-    local dir = cwd(ctx)
-    if dir == nil then error("the pane has not reported its directory", 0) end
-    if git(dir, "rev-parse", "--git-dir") == nil then error("not a git repository: " .. dir, 0) end
-    local layer = check(rex.session.new_layer{
-      bounds = { 0.1, 0.1, 0.8, 0.8 },
-      focus = true,
-      layout = rex.layout.block{
-        flavor = common.shell,
-        label = "lazygit",
-        options = { cwd = dir, command = { "lazygit" } },
-      },
+    return common.toggle_float("lazygit", {
+      options = function()
+        local dir = cwd(ctx)
+        if dir == nil then error("the pane has not reported its directory", 0) end
+        if git(dir, "rev-parse", "--git-dir") == nil then error("not a git repository: " .. dir, 0) end
+        return { cwd = dir, command = { "lazygit" } }
+      end,
     })
-    return { layer_id = layer.layer_id, directory = dir }
   end,
 }
 
