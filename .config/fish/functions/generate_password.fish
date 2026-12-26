@@ -13,5 +13,13 @@ function generate_password --description "Generate a random password (default 64
     set -l bytes (math -s0 "($len * 3 / 4) + 1")
     set -l encoded (openssl rand -base64 $bytes)
     or return
-    string join '' $encoded | string sub -l $len
+    set -l value
+    if set -q encoded[1]
+        set value (string join '' $encoded | string sub -l $len)
+    end
+    if not string match -qr "^[A-Za-z0-9+/]{$len}\$" -- "$value"
+        echo "OpenSSL returned too few valid base64 characters." >&2
+        return 1
+    end
+    printf '%s\n' "$value"
 end

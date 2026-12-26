@@ -12,3 +12,4 @@ Brewfile\.agent
 Makefile
 README.md
 /.githooks
+/tests
