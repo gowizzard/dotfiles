@@ -1,12 +1,11 @@
-# The function new_project is to create a new project directory in the projects directory and initialize a git repository.
-function new_project
-    if test (count $argv) -gt 1
-        echo "too many arguments were handed over"
-    else if test (count $argv) -eq 1
-        mkdir -p "$PROJECTS_DIRECTORY/$argv[1]"
-        cd "$PROJECTS_DIRECTORY/$argv[1]"
-        git init
-    else
-        echo "no project title given"
+function new_project --description "Create a project directory and initialize a Git repository"
+    if test (count $argv) -ne 1; or test -z "$argv[1]"; or test -z "$PROJECTS_DIRECTORY"
+        echo "Usage: new_project <name> (requires PROJECTS_DIRECTORY)" >&2
+        return 1
     end
+
+    set -l project "$PROJECTS_DIRECTORY/$argv[1]"
+    mkdir -p "$project"
+    and cd "$project"
+    and git init
 end

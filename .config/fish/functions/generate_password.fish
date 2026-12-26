@@ -1,12 +1,17 @@
-# The function generate_password is to generate a random password of a given length.
-# If no length is given, the default length is 64. The function uses the openssl command to generate random bytes
-# and the tr command to remove newlines. The head command is used to limit the output to the desired length.
-function generate_password
+function generate_password --description "Generate a random password (default 64 characters)"
     set -l len 64
-    if test (count $argv) -gt 0
+    if set -q argv[1]
         set len $argv[1]
     end
 
-    set -l bytes (math "($len * 3 / 4) + 1")
-    openssl rand -base64 $bytes | tr -d '\n' | head -c $len; echo
+    if set -q argv[2]; or not string match -qr '^[1-9][0-9]{0,3}$' -- "$len"; or test "$len" -gt 4096
+        echo "Usage: generate_password [length from 1 to 4096]" >&2
+        return 1
+    end
+
+    # Generate enough complete base64 characters to avoid padding.
+    set -l bytes (math -s0 "($len * 3 / 4) + 1")
+    set -l encoded (openssl rand -base64 $bytes)
+    or return
+    string join '' $encoded | string sub -l $len
 end

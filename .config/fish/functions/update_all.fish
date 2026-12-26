@@ -1,5 +1,5 @@
 function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx and fish completions"
-    if not set -q DOTFILES_DIRECTORY
+    if test -z "$DOTFILES_DIRECTORY"
         echo "❌ DOTFILES_DIRECTORY is not set." >&2
         return 1
     end
@@ -22,9 +22,11 @@ function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx and
         brew update; or set -a failed "brew update"
         brew upgrade; or set -a failed "brew upgrade"
         brew upgrade --cask --greedy; or set -a failed "brew upgrade --cask"
-        brew cleanup
+        brew cleanup; or set -a failed "brew cleanup"
 
-        if brew bundle dump --file=$DOTFILES_DIRECTORY/Brewfile --force
+        if set -q failed[1]
+            echo "⚠️  Skipping Brewfile dump because an earlier step failed." >&2
+        else if brew bundle dump --file=$DOTFILES_DIRECTORY/Brewfile --force
             echo "🍻 Homebrew and Brewfile updated."
         else
             set -a failed "brew bundle dump"
@@ -43,8 +45,11 @@ function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx and
     end
 
     echo "🐟 Updating fish completions…"
-    fish_update_completions
-    echo "🐟 Fish completions updated."
+    if fish_update_completions
+        echo "🐟 Fish completions updated."
+    else
+        set -a failed fish_update_completions
+    end
 
     if test (count $failed) -gt 0
         echo ""

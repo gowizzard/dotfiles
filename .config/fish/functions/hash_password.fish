@@ -1,17 +1,16 @@
-# The function hash_password takes a password as an argument and returns the hashed password.
-# The hashed password is generated using the htpasswd command with the -B flag.
-# The -B flag specifies that the password should be hashed using the bcrypt algorithm.
-# The function uses a temporary file to store the hashed password and then extracts the hashed password from the file.
-# The function returns the hashed password and deletes the temporary file.
-function hash_password
-    if test -z $argv
-        echo "Usage: password_hash <password>"
+function hash_password --description "Hash a password with bcrypt"
+    set -l plaintext "$argv[1]"
+    if not set -q argv[1]; and isatty stdin
+        read --silent --prompt-str 'Password: ' plaintext
+        or return 1
+    end
+
+    if set -q argv[2]; or test -z "$plaintext"; or string match -qr '[\r\n]' -- "$plaintext"
+        echo "Usage: hash_password [password]" >&2
         return 1
     end
 
-    set -l tmpfile (mktemp)
-    htpasswd -cb -B $tmpfile "user" $argv[1] > /dev/null 2>&1
-    string split ":" (cat $tmpfile)[1] | tail -n 1
-
-    rm $tmpfile
+    set -l result (printf '%s\n' "$plaintext" | htpasswd -niB user)
+    or return
+    string replace -r '^user:' '' -- "$result[1]"
 end

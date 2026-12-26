@@ -61,6 +61,12 @@ stow .
 
 I use Fish as my shell, and I have configured it to be as simple and efficient as possible. You can find my Fish configuration in the `.config/fish` directory.
 
+Interactive shells load Starship, Zoxide and abbreviations. Scripts run with `fish -c` still have access to the environment and functions.
+
+- `generate_password` prints 64 characters by default. Pass a length from 1 to 4096, for example `generate_password 15`.
+- Run `hash_password` without arguments to enter a password at a masked prompt and print its bcrypt hash.
+- `update_all` skips the Brewfile dump if the Git pull or a preceding Homebrew command fails.
+
 ### Change default shell
 
 > [!TIP]
@@ -102,7 +108,8 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 | `⌘⇧K` | Start Claude Code on the left of the focused pane in the same directory. |
 | `⌘⇧O` | Open the origin remote of the focused pane's repository in the browser. |
 | `⌘⌥O` | Open a port that a program in the session listens on, such as a dev server, in the browser. |
-| `⌘⇧U` | Run `update_all` in a background tab named `updates`, or focus that tab when it is already open. |
+| `⌘⇧D` | Switch to the dotfiles session or create it. |
+| `⌘⇧U` | Run `update_all` in a floating pane in the dotfiles session. Press again in that session to hide or show it while it runs. |
 | `⌘⌥S` | Pick a host from the ssh configuration and connect to it in a new tab. |
 | `⌘⌥⇧S` | Pick a host and connect to it in a pane on the right of the focused one. |
 | `⌘⇧S` | Pick a host and connect to it in a new session named after the host. |

@@ -1,35 +1,28 @@
-# Disable the default welcome message.
 set -gx fish_greeting
-
-# Paths to specific directories.
 set -gx PROJECTS_DIRECTORY $HOME/Documents/Projects
 set -gx DOTFILES_DIRECTORY $PROJECTS_DIRECTORY/dotfiles
-
-# Path for 1password ssh auth socket.
 set -gx SSH_AUTH_SOCK $HOME/.1password/agent.sock
-
-# Delegate builds to bake for better performance
 set -gx COMPOSE_BAKE true
-
-# Path for local installed binaries.
-set -gx PATH $HOME/.local/bin $PATH
-
-# Paths for homebrew installed packages, binaries, and more.
-set -gx PATH /opt/homebrew/bin $PATH
-set -gx PATH /opt/homebrew/sbin $PATH
-
-set -gx PATH /opt/homebrew/opt/make/libexec/gnubin $PATH
-
-# Skip description comments when running brew bundle dump.
 set -gx HOMEBREW_BUNDLE_NO_DESCRIBE 1
 
-set -gx PATH $HOME/.cargo/bin $PATH
-set -gx PATH $HOME/.cargo/env $PATH
+# Keep the same search order when starting a nested shell.
+fish_add_path --path --move $HOME/.cargo/bin /opt/homebrew/opt/make/libexec/gnubin \
+    /opt/homebrew/sbin /opt/homebrew/bin $HOME/.local/bin
 
-set -gx PATH (python3 -c 'import site; print(site.USER_BASE)')/bin $PATH
+if set -l python (command -s python3)
+    # Homebrew's framework path gives us the version without starting Python.
+    if test -n "$PYTHONUSERBASE"
+        fish_add_path --path --move "$PYTHONUSERBASE/bin"
+    else if set -l version_number (path resolve $python | string match -rg '/Python\.framework/Versions/([0-9]+\.[0-9]+)/')
+        fish_add_path --path --move "$HOME/Library/Python/$version_number/bin"
+    else
+        set -l user_base ($python -m site --user-base)
+        and fish_add_path --path --move $user_base/bin
+    end
+end
 
-# Path for JetBrains Toolbox installed applications.
-set -gx PATH $HOME/Library/Application\ Support/JetBrains/Toolbox/scripts $PATH
-
-# Path for Visual Studio Code.
-set -gx PATH /Applications/Visual Studio Code.app/Contents/Resources/app/bin $PATH
+fish_add_path --path --move "/Applications/Visual Studio Code.app/Contents/Resources/app/bin" \
+    "$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
+fish_add_path --path --append $HOME/.docker/bin
+# fish_add_path also returns 1 when the directory is already on PATH.
+return 0

@@ -1,13 +1,9 @@
-# The function docker_stop_and_remove is to stop and remove a docker container. If a container name is given as an argument,
-# the function stops and removes the container. If no argument is given, the function prints an error message.
-function docker_stop_and_remove
-    if test (count $argv) -gt 1
-        echo "too many arguments were handed over"
-    else if test (count $argv) -eq 1
-        docker stop $argv[1] > /dev/null 2>&1
-        docker rm $argv[1] > /dev/null 2>&1
-        echo "$argv[1]"
-    else
-        echo "no container name given"
+function docker_stop_and_remove --description "Stop and remove a Docker container"
+    if test (count $argv) -ne 1; or test -z "$argv[1]"
+        echo "Usage: docker_stop_and_remove <container>" >&2
+        return 1
     end
+
+    docker stop -- "$argv[1]" >/dev/null
+    and docker rm -- "$argv[1]"
 end

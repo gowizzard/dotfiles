@@ -1,30 +1,28 @@
-# Define plugins for 1password.
-source $HOME/.config/op/plugins.sh
+if [[ -r "$HOME/.config/op/plugins.sh" ]]; then
+    source "$HOME/.config/op/plugins.sh"
+fi
 
-# Path for 1password ssh auth socket.
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+export DOTFILES_DIRECTORY="${DOTFILES_DIRECTORY:-$HOME/Documents/Projects/dotfiles}"
 
-# Paths for homebrew installed packages, binaries, and more.
-export PATH="/opt/homebrew/bin:$PATH"
-export PATH="/opt/homebrew/sbin:$PATH"
+# Keep the first occurrence of each directory when reloading .zshrc.
+typeset -U path PATH
+path=(
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    /opt/homebrew/opt/make/libexec/gnubin
+    /opt/homebrew/sbin
+    /opt/homebrew/bin
+    "$path[@]"
+)
+if (( $+commands[python3] )); then
+    path+=("$(python3 -S -c 'import site; print(site.getuserbase())')/bin")
+fi
+path+=("/Applications/Visual Studio Code.app/Contents/Resources/app/bin")
 
-export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
-
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH="$HOME/.cargo/env:$PATH"
-
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="${PATH}:$(python3 -c 'import site; print(site.USER_BASE)')/bin"
-
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
-
-# Define new aliases for source files & change cli applications to a more modern version.
-alias szsh="source $HOME/.zshrc"
-
+alias szsh='source "$HOME/.zshrc"'
 alias vim="nvim"
 alias make="gmake"
 alias cat="bat"
 alias neofetch="fastfetch"
-
-# Define new aliases to backup my dotfiles.
-alias bbrew="brew bundle dump --file=$DOTFILES_DIRECTORY/Brewfile --force"
+alias bbrew='brew bundle dump --file="$DOTFILES_DIRECTORY/Brewfile" --force'
