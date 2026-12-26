@@ -1,3 +1,5 @@
+# Generate a random password of a given length. If no length is given, the default is 64.
+# OpenSSL wraps long base64 output across lines. Join them before trimming to the requested length.
 function generate_password --description "Generate a random password (default 64 characters)"
     set -l len 64
     if set -q argv[1]

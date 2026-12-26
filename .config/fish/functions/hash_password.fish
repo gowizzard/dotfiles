@@ -1,3 +1,5 @@
+# Run hash_password without arguments to keep the password out of the shell history.
+# htpasswd reads it from stdin (-i) and prints the bcrypt entry (-B) without a file (-n).
 function hash_password --description "Hash a password with bcrypt"
     set -l plaintext "$argv[1]"
     if not set -q argv[1]; and isatty stdin
