@@ -90,7 +90,7 @@ fish_update_completions
 
 Rex runs on libghostty and has replaced Ghostty as my terminal. Ghostty stays in my heart, though. 👻
 
-The Rex configuration lives in `.config/rex`. `init.lua` loads the custom actions from `actions.lua`, `passwords.lua`, `projects.lua`, `git.lua`, `updates.lua`, `ssh.lua` and `autostart.lua` and binds them in `keys.lua`. All actions also appear in the command palette.
+The Rex configuration lives in `.config/rex`. `init.lua` loads the custom actions from `actions.lua`, `passwords.lua`, `projects.lua`, `git.lua`, `devserver.lua`, `updates.lua`, `ssh.lua` and `autostart.lua` and binds them in `keys.lua`. All actions also appear in the command palette.
 
 | Shortcut | Action |
 | --- | --- |
@@ -101,6 +101,7 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 | `⌘⇧G` | Open lazygit for the focused pane's repository in a floating pane. |
 | `⌘⇧K` | Start Claude Code on the left of the focused pane in the same directory. |
 | `⌘⇧O` | Open the origin remote of the focused pane's repository in the browser. |
+| `⌘⌥O` | Open a port that a program in the session listens on, such as a dev server, in the browser. |
 | `⌘⇧U` | Run `update_all` in a background tab named `updates`, or focus that tab when it is already open. |
 | `⌘⌥S` | Pick a host from the ssh configuration and connect to it in a new tab. |
 | `⌘⌥⇧S` | Pick a host and connect to it in a pane on the right of the focused one. |
@@ -109,6 +110,8 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 Tabs are also named automatically. `autostart.lua` starts `auto-label.lua` in the background once per login. Whenever the focused shell changes its directory, the script names the tab after the repository or directory. While `ssh` runs in the foreground, the tab is named after the user and host instead, such as `root@droneparts`. The user comes from `ssh -G`, so it respects `~/.ssh/config`. If the server sets a terminal title that starts with `user@host`, that title wins. The tab gets its project name back once the connection ends. Tabs you rename yourself keep their name. After editing the script, run Restart Automatic Tab Names from the command palette. Its log is in `~/Library/Logs/rex-auto-label.log`.
 
 Generate Password and Hash Password have no shortcut and run from the command palette. The first copies a random password to the clipboard, the second copies the bcrypt hash of a password, or of the clipboard when the field is left empty.
+
+`⌘⌥O` looks at every terminal of the current session. When the focused pane has exactly one listening port, or the session has only one, it opens as `http://localhost:PORT` right away. Otherwise a list shows each port with its program and tab. Ports of Claude Code are left out. Rex needs a moment to notice a new port, so a server that has only just started may not be listed yet.
 
 The three ssh shortcuts follow the built-in ones: Shift opens a session, as in `⌘⇧N`, and `⌘⇧S` replaces the built-in Toggle Toolbar Layout. The host list comes from `~/.ssh/config` and every file it includes. Patterns such as `*.example.com` are left out. A name that matches no host is passed to `ssh` as typed, such as `user@host`. The terminal closes when the connection ends, but stays open when `ssh` fails within 30 seconds, so the error remains readable.
 
