@@ -1,4 +1,5 @@
 tap "ardia-browser/tap"
+tap "gowizzard/tap"
 tap "hashicorp/tap", trusted: true
 tap "homebrew/bundle"
 tap "jetbrains/utils", trusted: true
@@ -27,7 +28,6 @@ brew "imagemagick"
 brew "jq"
 brew "kotlin"
 brew "kubernetes-cli"
-brew "lazygit"
 brew "lua"
 brew "make"
 brew "maven"
@@ -48,6 +48,7 @@ brew "tree-sitter-cli"
 brew "xh"
 brew "zig"
 brew "zoxide"
+brew "gowizzard/tap/gitte", trusted: true
 brew "hashicorp/tap/packer", trusted: true
 brew "hashicorp/tap/terraform", trusted: true
 brew "jetbrains/utils/teamcity", trusted: true

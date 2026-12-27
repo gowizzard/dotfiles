@@ -104,7 +104,7 @@ The Rex configuration lives in `.config/rex`. `init.lua` loads the custom action
 | `⌘⌥⇧C` | Copy the last command together with its output. |
 | `⌘P` | Pick a project and switch to its session, creating the session when the project has none. A name that matches no project starts a new one. |
 | `⌘⌥P` | Create a project with a git repository, optionally create its origin on GitHub or GitLab, and open it in a new session. |
-| `⌘⇧G` | Open lazygit for the focused pane's repository in a floating pane. |
+| `⌘⇧G` | Open gitte for the focused pane's repository in a floating pane. |
 | `⌘⇧K` | Start Claude Code on the left of the focused pane in the same directory. |
 | `⌘⇧O` | Open the origin remote of the focused pane's repository in the browser. |
 | `⌘⌥O` | Open a port that a program in the session listens on, such as a dev server, in the browser. |
@@ -165,7 +165,7 @@ The leader key is `Space`.
 | `<leader>s` | Show symbols in the current file. |
 | `<leader>d` | Show diagnostics of the workspace. |
 | `<leader>r` | Resume the last search. |
-| `<leader>l` | Open lazygit in a new tab. |
+| `<leader>l` | Open gitte in a new tab. |
 | `<leader>e` | Show the diagnostic under the cursor. |
 | `gd` / `gD` / `gy` | Go to definition, declaration or type definition. |
 | `K` | Show documentation under the cursor. |

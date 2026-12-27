@@ -9,18 +9,18 @@ local function git(dir, ...)
 end
 
 rex.action{
-  name = "lazygit_float",
-  title = "Toggle lazygit",
-  description = "Show lazygit for the focused pane's repository in a floating pane on the current tab, or minimize it when it has focus.",
+  name = "gitte_float",
+  title = "Toggle gitte",
+  description = "Show gitte for the focused pane's repository in a floating pane on the current tab, or minimize it when it has focus.",
   category = "Projects",
-  keywords = "git lazygit float floating popup toggle minimize",
+  keywords = "git gitte float floating popup toggle minimize",
   run = function(ctx, args)
-    return common.toggle_float("lazygit", {
+    return common.toggle_float("gitte", {
       options = function()
         local dir = cwd(ctx)
         if dir == nil then error("the pane has not reported its directory", 0) end
         if git(dir, "rev-parse", "--git-dir") == nil then error("not a git repository: " .. dir, 0) end
-        return { cwd = dir, command = { "lazygit" } }
+        return { cwd = dir, command = { "gitte" } }
       end,
     })
   end,
