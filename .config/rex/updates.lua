@@ -31,7 +31,7 @@ rex.action{
   title = "Update Everything",
   description = "Switch to the dotfiles session and run the update_all fish function there in a floating pane. From the dotfiles session, show and hide that pane while it runs, and start over once it has finished.",
   category = "System",
-  keywords = "brew homebrew dotfiles pipx upgrade update",
+  keywords = "brew homebrew dotfiles pipx npm upgrade update",
   run = function(ctx, args)
     if ctx.server ~= nil then error("the session is on " .. ctx.server .. ", and the dotfiles are here", 0) end
     local target = dotfiles.open()

@@ -1,4 +1,4 @@
-function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx and fish completions"
+function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx, global npm packages and fish completions"
     if test -z "$DOTFILES_DIRECTORY"
         echo "❌ DOTFILES_DIRECTORY is not set." >&2
         return 1
@@ -41,6 +41,15 @@ function update_all --description "Update dotfiles, Homebrew, Brewfile, pipx and
             echo "🐍 Pipx packages updated."
         else
             set -a failed pipx
+        end
+    end
+
+    if command -q npm
+        echo "📗 Updating global npm packages…"
+        if npm update --global
+            echo "📗 Global npm packages updated."
+        else
+            set -a failed npm
         end
     end
 
