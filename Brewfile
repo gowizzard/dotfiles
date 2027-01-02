@@ -1,14 +1,14 @@
-tap "ardia-browser/tap"
-tap "gowizzard/tap"
+tap "docker/tap", trusted: true
+tap "gowizzard/tap", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "homebrew/bundle"
 tap "jetbrains/utils", trusted: true
-tap "oven-sh/bun"
 tap "shopify/shopify", trusted: true
 tap "shopware/tap", trusted: true
 brew "awscli"
 brew "bat"
 brew "borgbackup"
+brew "bun"
 brew "php"
 brew "composer"
 brew "fastfetch"
@@ -53,13 +53,12 @@ brew "hashicorp/tap/packer", trusted: true
 brew "hashicorp/tap/terraform", trusted: true
 brew "jetbrains/utils/teamcity", trusted: true
 brew "jetbrains/utils/youtrack", trusted: true
-brew "oven-sh/bun/bun", trusted: true
 brew "shopify/shopify/shopify-cli", trusted: true
 cask "1password"
 cask "1password-cli"
 cask "airbuddy"
 cask "alfred"
-cask "ardia-browser/tap/ardia", trusted: true
+cask "ardia"
 cask "bartender"
 cask "chatgpt"
 cask "claude"
@@ -88,6 +87,7 @@ cask "photocraft"
 cask "raspberry-pi-imager"
 cask "redis-insight"
 cask "rex-app"
+cask "docker/tap/sbx", trusted: true
 cask "screen-studio"
 cask "shopware/tap/shopware-cli"
 cask "slack"
